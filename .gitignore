@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+
+*_practice.py
+test_files/
+
+baseline.json
+*.log
+
+practice/
