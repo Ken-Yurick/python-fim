@@ -1,5 +1,6 @@
 import hashlib
 from pathlib import Path
+import json
 
 def hash_file(file_path):
 	hash_object = hashlib.sha256()
@@ -27,4 +28,6 @@ for item in items:
 		digest = hash_file(item)
 		file_hashes[path_string] = digest
 
-print(file_hashes)
+with open("baseline.json", "w") as file:
+	json.dump(file_hashes, file, indent=4)
+print("Baseline Created")
