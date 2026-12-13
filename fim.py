@@ -19,7 +19,12 @@ dir_path_obj = Path(dir_path)
 
 items = dir_path_obj.rglob("*")
 
+file_hashes = {}
+
 for item in items:
 	if item.is_file():
+		path_string = str(item)
 		digest = hash_file(item)
-		print(item, digest)
+		file_hashes[path_string] = digest
+
+print(file_hashes)
