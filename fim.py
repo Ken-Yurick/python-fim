@@ -1,4 +1,5 @@
 import hashlib
+from pathlib import Path
 
 def hash_file(file_path):
 	hash_object = hashlib.sha256()
@@ -12,5 +13,13 @@ def hash_file(file_path):
 			hash_object.update(chunk)
 	return hash_object.hexdigest()
 
-print(hash_file("test_files/example.txt"))
-print(hash_file("test_files/second.txt"))
+dir_path = input("Enter Directory Path: ")
+
+dir_path_obj = Path(dir_path)
+
+items = dir_path_obj.rglob("*")
+
+for item in items:
+	if item.is_file():
+		digest = hash_file(item)
+		print(item, digest)
