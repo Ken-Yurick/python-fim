@@ -22,8 +22,10 @@ items = dir_path_obj.rglob("*")
 
 file_hashes = {}
 
+baseline_path = Path("baseline.json").resolve()
+
 for item in items:
-	if item.is_file():
+	if item.is_file() and item.resolve() != baseline_path:
 		path_string = str(item)
 		digest = hash_file(item)
 		file_hashes[path_string] = digest
@@ -34,5 +36,3 @@ for item in items:
 
 with open("baseline.json", "r") as file:
 	baseline_hashes = json.load(file)
-print(baseline_hashes)
-print(type(baseline_hashes))
