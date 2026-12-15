@@ -28,6 +28,11 @@ for item in items:
 		digest = hash_file(item)
 		file_hashes[path_string] = digest
 
-with open("baseline.json", "w") as file:
-	json.dump(file_hashes, file, indent=4)
-print("Baseline Created")
+#with open("baseline.json", "w") as file:
+#	json.dump(file_hashes, file, indent=4)
+#print("Baseline Created")
+
+with open("baseline.json", "r") as file:
+	baseline_hashes = json.load(file)
+print(baseline_hashes)
+print(type(baseline_hashes))
